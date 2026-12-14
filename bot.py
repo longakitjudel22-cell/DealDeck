@@ -5670,17 +5670,18 @@ async def _run_with_backoff():
             backoff = min(backoff * 2, 300)
 
 
+async def _main():
+    try:
+        await _run_with_backoff()
+    finally:
+        await bot.close()
+
+
 if __name__ == "__main__":
     if not BOT_TOKEN or "PASTE_YOUR" in BOT_TOKEN:
         print("❌ Please set BOT_TOKEN first.")
     else:
         try:
-            asyncio.run(_run_with_backoff())
+            asyncio.run(_main())
         except KeyboardInterrupt:
             print("Bot stopped.")
-        finally:
-            if bot._web_runner:
-                try:
-                    asyncio.run(bot._web_runner.cleanup())
-                except Exception:
-                    pass
