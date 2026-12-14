@@ -5344,10 +5344,13 @@ async def flag_scammer(interaction: discord.Interaction, user_id: str, reason: s
 async def automod_cmd(interaction: discord.Interaction, enabled: bool):
     if not is_owner_or_allowed(interaction):
         return await interaction.response.send_message("❌ Owner/Authorized ID only.", ephemeral=True)
+    await interaction.response.defer(ephemeral=True)
     data = load_data()
     data["settings"]["automod"] = enabled
     save_data(data)
-    await interaction.response.send_message(f"🤖 AutoMod is now **{'ON ✅' if enabled else 'OFF ❌'}**.", ephemeral=True)
+    await interaction.edit_original_response(
+        content=f"🤖 AutoMod is now **{'ON ✅' if enabled else 'OFF ❌'}**."
+    )
 
 
 @bot.tree.command(name="automod_role_whitelist", description="[Owner] Toggle a role that AutoMod skips")
